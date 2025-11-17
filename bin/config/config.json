@@ -1,0 +1,16 @@
+{
+    "name":"root",
+    "formatter":"",
+    "appenders":[
+        {
+            "type":"FileLogAppender",
+            "formatter":"",
+            "level":"DEBUG"
+        },
+        {
+            "type":"StdoutLogAppender",
+            "formatter":"",
+            "level":"ERROR"
+        }
+    ]
+}

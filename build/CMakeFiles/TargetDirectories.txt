@@ -1,0 +1,6 @@
+/home/wcong/code/cpp_code/practice/wcong/build/CMakeFiles/wcong.dir
+/home/wcong/code/cpp_code/practice/wcong/build/CMakeFiles/test_log.dir
+/home/wcong/code/cpp_code/practice/wcong/build/CMakeFiles/edit_cache.dir
+/home/wcong/code/cpp_code/practice/wcong/build/CMakeFiles/rebuild_cache.dir
+/home/wcong/code/cpp_code/practice/wcong/build/_deps/json-build/CMakeFiles/edit_cache.dir
+/home/wcong/code/cpp_code/practice/wcong/build/_deps/json-build/CMakeFiles/rebuild_cache.dir

@@ -1,0 +1,1 @@
+/usr/bin/c++ -fPIC  -rdynamic -std=c++11 -Wall -Wextra -Werror -Wno-unused -Wno-deprecated-declarations -g -O0 -shared -Wl,-soname,libwcong.so -o ../lib/libwcong.so CMakeFiles/wcong.dir/src/log.cc.o CMakeFiles/wcong.dir/src/util.cc.o 

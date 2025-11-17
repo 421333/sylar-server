@@ -1,0 +1,17 @@
+[
+{
+  "directory": "/home/wcong/code/cpp_code/practice/wcong/build",
+  "command": "/usr/bin/c++ -Dwcong_EXPORTS -I/home/wcong/code/cpp_code/practice/wcong/src -I/home/wcong/code/cpp_code/practice/wcong/build/_deps/json-src/include  -rdynamic -std=c++11 -Wall -Wextra -Werror -Wno-unused -Wno-deprecated-declarations -g -O0 -fPIC -o CMakeFiles/wcong.dir/src/log.cc.o -c /home/wcong/code/cpp_code/practice/wcong/src/log.cc",
+  "file": "/home/wcong/code/cpp_code/practice/wcong/src/log.cc"
+},
+{
+  "directory": "/home/wcong/code/cpp_code/practice/wcong/build",
+  "command": "/usr/bin/c++ -Dwcong_EXPORTS -I/home/wcong/code/cpp_code/practice/wcong/src -I/home/wcong/code/cpp_code/practice/wcong/build/_deps/json-src/include  -rdynamic -std=c++11 -Wall -Wextra -Werror -Wno-unused -Wno-deprecated-declarations -g -O0 -fPIC -o CMakeFiles/wcong.dir/src/util.cc.o -c /home/wcong/code/cpp_code/practice/wcong/src/util.cc",
+  "file": "/home/wcong/code/cpp_code/practice/wcong/src/util.cc"
+},
+{
+  "directory": "/home/wcong/code/cpp_code/practice/wcong/build",
+  "command": "/usr/bin/c++  -I/home/wcong/code/cpp_code/practice/wcong/src -I/home/wcong/code/cpp_code/practice/wcong/build/_deps/json-src/include  -rdynamic -std=c++11 -Wall -Wextra -Werror -Wno-unused -Wno-deprecated-declarations -g -O0 -o CMakeFiles/test_log.dir/tests/test_log.cc.o -c /home/wcong/code/cpp_code/practice/wcong/tests/test_log.cc",
+  "file": "/home/wcong/code/cpp_code/practice/wcong/tests/test_log.cc"
+}
+]

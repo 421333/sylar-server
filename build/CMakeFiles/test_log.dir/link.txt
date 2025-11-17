@@ -1,0 +1,1 @@
+/usr/bin/c++  -rdynamic -std=c++11 -Wall -Wextra -Werror -Wno-unused -Wno-deprecated-declarations -g -O0 CMakeFiles/test_log.dir/tests/test_log.cc.o -o ../bin/test_log  -Wl,-rpath,/home/wcong/code/cpp_code/practice/wcong/lib ../lib/libwcong.so 
