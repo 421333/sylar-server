@@ -1,6 +1,8 @@
 file(REMOVE_RECURSE
-  "../lib/libwcong.pdb"
-  "../lib/libwcong.so"
+  "/Users/kurabokaito/code/cpp_code/Sylar/sylar-server/lib/libwcong.dylib"
+  "/Users/kurabokaito/code/cpp_code/Sylar/sylar-server/lib/libwcong.pdb"
+  "CMakeFiles/wcong.dir/src/config.cc.o"
+  "CMakeFiles/wcong.dir/src/config.cc.o.d"
   "CMakeFiles/wcong.dir/src/log.cc.o"
   "CMakeFiles/wcong.dir/src/log.cc.o.d"
   "CMakeFiles/wcong.dir/src/util.cc.o"

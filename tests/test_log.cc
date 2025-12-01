@@ -2,9 +2,6 @@
 
 
 int main(){
-
-    
-    
     
     // std::cout << formatter.format(nullptr, event);
     
