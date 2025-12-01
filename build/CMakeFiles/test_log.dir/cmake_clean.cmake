@@ -1,6 +1,6 @@
 file(REMOVE_RECURSE
-  "/Users/kurabokaito/code/cpp_code/Sylar/sylar-server/bin/test_log"
-  "/Users/kurabokaito/code/cpp_code/Sylar/sylar-server/bin/test_log.pdb"
+  "../bin/test_log"
+  "../bin/test_log.pdb"
   "CMakeFiles/test_log.dir/tests/test_log.cc.o"
   "CMakeFiles/test_log.dir/tests/test_log.cc.o.d"
 )

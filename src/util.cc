@@ -1,8 +1,11 @@
 #include "util.h"
+#include <cstdint>
+#include <unistd.h>
+#include <sys/syscall.h>
 
 namespace wcong
 {
-    std::string toString(wcong::LogLevel level)
+    std::string LogEventToString(wcong::LogLevel level)
     {
         {
             switch (level)
@@ -21,6 +24,14 @@ namespace wcong
 #undef XX
             }
         }
+    }
+
+    uint32_t getThreadId(){
+        return syscall(SYS_gettid);
+    }
+
+    uint32_t getFiberId(){
+        return 0;
     }
 
 }

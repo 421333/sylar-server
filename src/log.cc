@@ -1,5 +1,7 @@
 #include "log.h"
 #include "util.h"
+#include <stdexcept>
+#include <utility>
 
 namespace wcong
 {
@@ -34,7 +36,7 @@ namespace wcong
         LevelFormatterItem(const std::string &fmt = "") {}
         void formatItem(Logger::ptr logger, std::ostream &os, LogEvent::ptr event) override
         {
-            os << wcong::toString(event->getLevel());
+            os << wcong::LogEventToString(event->getLevel());
         }
     };
 
@@ -317,28 +319,30 @@ namespace wcong
     }
 
 
-    LogAppender::LogAppender(LogFormatter::ptr formatter, LogLevel level):m_formatter(formatter),m_level(level)
+    LogAppender::LogAppender(LogFormatter::ptr formatter, LogLevel level)
+        : m_formatter(std::move(formatter)), m_level(level)
     {
-        // 初始化formatter
-        // 先使用自己的，没有就使用Logger的，再没有就使用默认的
-        if(!formatter){
-            m_formatter.reset(new wcong::LogFormatter("%d{%Y-%m-%d %H:%M:%S}%T%t%T%F%T[%p]%T[%c]%T<%f:%l>%T%m%n"));
-        }
     }
 
 
-    FileLogAppernder::FileLogAppernder(std::string filepath):m_filepath(filepath)
+    FileLogAppernder::FileLogAppernder(std::string filepath)
+        : m_filepath(std::move(filepath))
     {
-        
+        reopen();
     }
 
-    void FileLogAppernder::log(std::shared_ptr<Logger> logger,const wcong::LogEvent::ptr event)
+    void FileLogAppernder::log(std::shared_ptr<Logger> logger, wcong::LogEvent::ptr event)
     {
         if(event->getLevel() < m_level) return;
-        reopen();
+        if(!m_ofs.is_open()){
+            reopen();
+            if(!m_ofs.is_open()){
+                std::cerr << "failed to open log file: " << m_filepath << std::endl;
+                return;
+            }
+        }
         m_ofs << m_formatter->format(logger, event);
-        // m_ofs << event->getContent();
-        m_ofs.close();
+        m_ofs.flush();
     }
 
     void FileLogAppernder::reopen()
@@ -346,22 +350,26 @@ namespace wcong
         if(m_ofs.is_open()){
             m_ofs.close();
         }
+        m_ofs.clear();
         m_ofs.open(m_filepath, std::ios::out | std::ios::app);
     }
 
-    void StdoutAppernder::log(std::shared_ptr<Logger> logger,const wcong::LogEvent::ptr event)
+    void StdoutAppernder::log(std::shared_ptr<Logger> logger, wcong::LogEvent::ptr event)
     {
         if(event->getLevel() < m_level) return;
         // std::cout << event->getContent();
         std::cout << m_formatter->format(logger,event);
+        std::cout.flush();
     }
 
-    Logger::Logger(const std::string &name, const LogLevel& level) : m_name(name),m_level(level)
+    Logger::Logger(const std::string &name, LogLevel level, LogFormatter::ptr formatter)
+        : m_name(name),
+          m_level(level),
+          m_formatter(formatter ? formatter : LogFormatter::ptr(new LogFormatter("%d{%Y-%m-%d %H:%M:%S}%T%t%T%F%T[%p]%T[%c]%T<%f:%l>%T%m%n")))
     {
-        
     }
 
-    void Logger::log(Logger::ptr logger, const wcong::LogEvent::ptr event)
+    void Logger::log(wcong::LogEvent::ptr event)
     {
         for(auto& appender : m_appenders){
             if(event->getLevel() < m_level) continue;
@@ -371,6 +379,11 @@ namespace wcong
 
     void Logger::addAppender(wcong::LogAppender::ptr appender)
     {
+        if (!appender->getFormatter())
+        {
+            // 如果 Appender 没有自己的格式化器，则使用 Logger 的默认格式化器
+            appender->setFormatter(m_formatter);
+        }
         m_appenders.push_back(appender);
     }
 
@@ -392,4 +405,22 @@ namespace wcong
     }
 
 
+    LogEventWrap::LogEventWrap(Logger::ptr logger, LogEvent::ptr event)
+        :m_logger(std::move(logger)), m_event(std::move(event))
+    {
+        if(!m_logger){
+            throw std::invalid_argument("LogEventWrap requires a non-null logger");
+        }
+    }
+
+
+    LogEventWrap::~LogEventWrap(){
+        if(m_logger && m_event){
+            m_logger->log(m_event);
+        }       
+    }
+
+    std::stringstream& LogEventWrap::getSs(){
+        return m_event->getSs();
+    }
 }
